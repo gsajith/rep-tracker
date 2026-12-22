@@ -16,7 +16,6 @@ const runtimeCaching = defaultRuntimeCaching.filter(
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true, // Enable React strict mode for improved error handling
-  swcMinify: true, // Enable SWC minification for improved performance
   compiler: {
     // Strip console.log from production, but keep console.error. Stripping
     // everything is what made the old silent failures impossible to diagnose:

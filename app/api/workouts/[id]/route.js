@@ -13,7 +13,7 @@ export async function PATCH(request, { params }) {
     return Response.json({ data: null, error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { id } = params;
+  const { id } = await params;
   if (!isUuid(id)) {
     return Response.json(
       { data: null, error: 'Invalid workout id' },
@@ -79,7 +79,7 @@ export async function DELETE(_request, { params }) {
     return Response.json({ data: null, error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { id } = params;
+  const { id } = await params;
 
   // Without this the $1::uuid cast fails inside Postgres and comes back as a
   // 500 carrying `invalid input syntax for type uuid`, for what is a client
